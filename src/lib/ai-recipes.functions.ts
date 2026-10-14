@@ -43,7 +43,7 @@ export const generateAiRecipes = createServerFn({ method: "POST" })
     z.object({ ingredients: z.array(z.string()).min(1).max(40), appliance: z.string().min(1).max(40) }).parse(d),
   )
   .handler(async ({ data }): Promise<{ recipes: AiRecipe[]; error?: string }> => {
-    const key = process.env.LOVABLE_API_KEY;
+    const key = process.env["LOVABLE_API_KEY"];
     if (!key) return { recipes: [], error: "AI is not configured." };
 
     const prompt = `Available ingredients: ${data.ingredients.join(", ")}.
