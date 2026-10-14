@@ -8,3 +8,8 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Recipe data
+
+- All ingredients, appliances and recipes live in `src/data/recipes.ts`. A new ingredient must be added to the `Ingredient` union, `INGREDIENTS`, and exactly one `INGREDIENT_GROUPS` entry — the picker renders groups, not the flat list.
+- Every ingredient must appear in at least one recipe so selecting it alone can never return an empty result set.

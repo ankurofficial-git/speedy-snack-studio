@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { Clock, Flame, ChefHat, Check } from "lucide-react";
+import { Clock, Flame, ChefHat, Check, X } from "lucide-react";
 import heroImg from "@/assets/hero.jpg";
 import {
   APPLIANCES,
-  INGREDIENTS,
+  INGREDIENT_GROUPS,
   RECIPES,
   type Appliance,
   type Ingredient,
@@ -129,27 +129,53 @@ function Index() {
       <main className="mx-auto max-w-5xl px-6 pb-24">
         {/* Ingredient picker */}
         <section className="rounded-2xl border border-border bg-card p-6">
-          <h2 className="text-xl font-semibold text-card-foreground">
-            1. What ingredients do you have?
-          </h2>
-          <div className="mt-4 flex flex-wrap gap-2.5">
-            {INGREDIENTS.map((ing) => {
-              const selected = ingredients.includes(ing);
-              return (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-xl font-semibold text-card-foreground">
+              1. What ingredients do you have?
+            </h2>
+            <div className="flex items-center gap-3">
+              <span className="text-xs font-medium text-muted-foreground">
+                {ingredients.length} selected
+              </span>
+              {ingredients.length > 0 && (
                 <button
-                  key={ing}
-                  onClick={() => setIngredients((l) => toggle(l, ing))}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
-                    selected
-                      ? "chip-selected"
-                      : "border-border bg-secondary text-secondary-foreground hover:border-primary"
-                  }`}
+                  onClick={() => setIngredients([])}
+                  className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
                 >
-                  {selected && <Check className="h-3.5 w-3.5" />}
-                  {ing}
+                  <X className="h-3 w-3" /> Clear
                 </button>
-              );
-            })}
+              )}
+            </div>
+          </div>
+
+          <div className="mt-5 space-y-6">
+            {INGREDIENT_GROUPS.map((group) => (
+              <div key={group.label}>
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  {group.label}
+                </h3>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {group.items.map((opt) => {
+                    const selected = ingredients.includes(opt.name);
+                    return (
+                      <button
+                        key={opt.name}
+                        onClick={() => setIngredients((l) => toggle(l, opt.name))}
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                          selected
+                            ? "chip-selected"
+                            : "border-border bg-secondary text-secondary-foreground hover:border-primary"
+                        }`}
+                      >
+                        <span aria-hidden="true">{opt.emoji}</span>
+                        {opt.name}
+                        {selected && <Check className="h-3.5 w-3.5" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </div>
 
           <h2 className="mt-8 text-xl font-semibold text-card-foreground">
