@@ -5,9 +5,33 @@ export type Ingredient =
   | "Cheese"
   | "Potatoes"
   | "Milk"
-  | "Spices";
+  | "Spices"
+  | "Rice"
+  | "Atta"
+  | "Maida"
+  | "Lentils"
+  | "Soup"
+  | "Paneer"
+  | "Cream"
+  | "Curd"
+  | "Chicken"
+  | "Tomato"
+  | "Cucumber"
+  | "Cabbage"
+  | "Broccoli"
+  | "Bell Pepper"
+  | "Corn"
+  | "Jalapeño"
+  | "Mayonnaise"
+  | "Tandoori Mayo"
+  | "Mint Chutney"
+  | "Oregano"
+  | "Chilli Flakes"
+  | "Paprika"
+  | "Doritos"
+  | "Croutons";
 
-export type Appliance = "Microwave" | "Electric Kettle" | "Stove";
+export type Appliance = "Microwave" | "Electric Kettle" | "Stove" | "Griller";
 
 export interface Recipe {
   id: string;
@@ -21,6 +45,16 @@ export interface Recipe {
   steps: string[];
 }
 
+export interface IngredientOption {
+  name: Ingredient;
+  emoji: string;
+}
+
+export interface IngredientGroup {
+  label: string;
+  items: IngredientOption[];
+}
+
 export const INGREDIENTS: Ingredient[] = [
   "Bread",
   "Eggs",
@@ -29,9 +63,92 @@ export const INGREDIENTS: Ingredient[] = [
   "Potatoes",
   "Milk",
   "Spices",
+  "Rice",
+  "Atta",
+  "Maida",
+  "Lentils",
+  "Soup",
+  "Paneer",
+  "Cream",
+  "Curd",
+  "Chicken",
+  "Tomato",
+  "Cucumber",
+  "Cabbage",
+  "Broccoli",
+  "Bell Pepper",
+  "Corn",
+  "Jalapeño",
+  "Mayonnaise",
+  "Tandoori Mayo",
+  "Mint Chutney",
+  "Oregano",
+  "Chilli Flakes",
+  "Paprika",
+  "Doritos",
+  "Croutons",
 ];
 
-export const APPLIANCES: Appliance[] = ["Microwave", "Electric Kettle", "Stove"];
+export const APPLIANCES: Appliance[] = ["Microwave", "Electric Kettle", "Stove", "Griller"];
+
+export const INGREDIENT_GROUPS: IngredientGroup[] = [
+  {
+    label: "Basics & Staples",
+    items: [
+      { name: "Bread", emoji: "🍞" },
+      { name: "Rice", emoji: "🍚" },
+      { name: "Atta", emoji: "🌾" },
+      { name: "Maida", emoji: "🥣" },
+      { name: "Maggi", emoji: "🍜" },
+      { name: "Lentils", emoji: "🫘" },
+      { name: "Soup", emoji: "🥫" },
+    ],
+  },
+  {
+    label: "Dairy & Protein",
+    items: [
+      { name: "Eggs", emoji: "🥚" },
+      { name: "Cheese", emoji: "🧀" },
+      { name: "Milk", emoji: "🥛" },
+      { name: "Paneer", emoji: "🧈" },
+      { name: "Cream", emoji: "🍦" },
+      { name: "Curd", emoji: "🍶" },
+      { name: "Chicken", emoji: "🍗" },
+    ],
+  },
+  {
+    label: "Veg & Fruit",
+    items: [
+      { name: "Potatoes", emoji: "🥔" },
+      { name: "Tomato", emoji: "🍅" },
+      { name: "Cucumber", emoji: "🥒" },
+      { name: "Cabbage", emoji: "🥬" },
+      { name: "Broccoli", emoji: "🥦" },
+      { name: "Bell Pepper", emoji: "🫑" },
+      { name: "Corn", emoji: "🌽" },
+      { name: "Jalapeño", emoji: "🌶️" },
+    ],
+  },
+  {
+    label: "Condiments & Seasoning",
+    items: [
+      { name: "Spices", emoji: "🧂" },
+      { name: "Mayonnaise", emoji: "🥫" },
+      { name: "Tandoori Mayo", emoji: "🔴" },
+      { name: "Mint Chutney", emoji: "🌿" },
+      { name: "Oregano", emoji: "🌱" },
+      { name: "Chilli Flakes", emoji: "🔥" },
+      { name: "Paprika", emoji: "🟥" },
+    ],
+  },
+  {
+    label: "Snacks & Extras",
+    items: [
+      { name: "Doritos", emoji: "🔺" },
+      { name: "Croutons", emoji: "🍿" },
+    ],
+  },
+];
 
 export const RECIPES: Recipe[] = [
   {
@@ -226,6 +343,507 @@ export const RECIPES: Recipe[] = [
       "Pour milk into a large mug (leave room at the top).",
       "Add a pinch of turmeric, cinnamon, or cardamom.",
       "Microwave 90 seconds until steaming, stir, sip slowly.",
+    ],
+  },
+
+  // ============ GRILLER ============
+  {
+    id: "tandoori-chicken-bites",
+    name: "Grilled Tandoori Chicken Bites",
+    emoji: "🍗",
+    description: "Charred, smoky chicken chunks with a tangy tandoori glaze.",
+    ingredients: ["Chicken", "Curd", "Tandoori Mayo", "Paprika", "Spices"],
+    appliance: "Griller",
+    prepMinutes: 5,
+    calories: 280,
+    steps: [
+      "Slice cooked or leftover chicken into bite-size strips.",
+      "Toss with curd, tandoori mayo, paprika and spices; rest 2 minutes.",
+      "Lay the pieces flat on the hot griller, not touching.",
+      "Grill 2 minutes per side until the edges char.",
+      "Rest 30 seconds and serve hot.",
+    ],
+  },
+  {
+    id: "grilled-paneer-tikka",
+    name: "Grilled Paneer Tikka",
+    emoji: "🧀",
+    description: "Soft paneer and peppers blistered till smoky at the edges.",
+    ingredients: ["Paneer", "Curd", "Tandoori Mayo", "Bell Pepper", "Paprika", "Spices"],
+    appliance: "Griller",
+    prepMinutes: 5,
+    calories: 290,
+    steps: [
+      "Cube paneer and halve the bell pepper.",
+      "Coat both in thick curd, tandoori mayo, paprika and spices.",
+      "Thread onto skewers or spread flat on the griller.",
+      "Grill 2 minutes per side until spotted and golden.",
+      "Squeeze lemon over if you have it and eat straight off the skewer.",
+    ],
+  },
+  {
+    id: "jalapeno-cheese-toastie",
+    name: "Jalapeño Cheese Toastie",
+    emoji: "🌶️",
+    description: "Molten cheese and hot jalapeño rings pressed in crisp bread.",
+    ingredients: ["Bread", "Cheese", "Jalapeño", "Mayonnaise", "Oregano"],
+    appliance: "Griller",
+    prepMinutes: 4,
+    calories: 380,
+    steps: [
+      "Spread mayo on one side of two bread slices.",
+      "Layer cheese and jalapeño rings between them.",
+      "Dust the outside with oregano.",
+      "Grill 2 minutes per side until golden and the cheese stretches.",
+      "Wait 20 seconds, then slice diagonally.",
+    ],
+  },
+  {
+    id: "egg-mayo-sando",
+    name: "Grilled Egg Mayo Sando",
+    emoji: "🥪",
+    description: "Creamy egg filling, toasted crisp on the griller.",
+    ingredients: ["Bread", "Eggs", "Mayonnaise", "Chilli Flakes", "Tomato"],
+    appliance: "Griller",
+    prepMinutes: 5,
+    calories: 340,
+    steps: [
+      "Boil or microwave 2 eggs until hard, then crush with a fork.",
+      "Mix with mayo and chilli flakes into a chunky filling.",
+      "Spread over bread with thin tomato slices on top.",
+      "Close, then grill 2 minutes per side until crisp.",
+      "Halve and eat before the filling slides out.",
+    ],
+  },
+  {
+    id: "cheesy-grilled-corn",
+    name: "Cheesy Chilli Grilled Corn",
+    emoji: "🌽",
+    description: "Street-style corn cups with a creamy chilli-cheese crust.",
+    ingredients: ["Corn", "Cheese", "Cream", "Chilli Flakes", "Paprika"],
+    appliance: "Griller",
+    prepMinutes: 5,
+    calories: 250,
+    steps: [
+      "Drain corn and toss with a spoon of cream, paprika and chilli flakes.",
+      "Pile into a heatproof bowl or onto foil on the griller.",
+      "Cover with grated cheese.",
+      "Grill 3–4 minutes until bubbling and lightly browned.",
+      "Eat with a spoon — it's too good for a fork.",
+    ],
+  },
+  {
+    id: "doritos-crunch-chicken",
+    name: "Doritos Crunch Chicken Toast",
+    emoji: "🔥",
+    description: "Nacho-crusted chicken between buttery grilled bread.",
+    ingredients: ["Bread", "Chicken", "Doritos", "Tandoori Mayo", "Cheese"],
+    appliance: "Griller",
+    prepMinutes: 5,
+    calories: 420,
+    steps: [
+      "Crush Doritos in a packet with the back of a spoon.",
+      "Slice cooked chicken thin and coat with tandoori mayo.",
+      "Press the chicken into the crumbs, then stack on bread with cheese.",
+      "Top with the second slice and grill 2 minutes per side.",
+      "Rest 30 seconds, slice, and keep the crumbs for dipping.",
+    ],
+  },
+  {
+    id: "maida-grill-flatbread",
+    name: "Cheesy Maida Griller Flatbread",
+    emoji: "🫓",
+    description: "A thin, blistered flatbread with a molten cheese centre.",
+    ingredients: ["Maida", "Cheese", "Cream", "Oregano", "Spices"],
+    appliance: "Griller",
+    prepMinutes: 5,
+    calories: 350,
+    steps: [
+      "Mix maida with a pinch of spices and enough water for a firm dough.",
+      "Roll or press it thin on the counter.",
+      "Spread cream and pile cheese on one half, dust with oregano.",
+      "Fold the dough over and pinch the edges shut.",
+      "Grill 2 minutes per side until puffed and golden.",
+    ],
+  },
+  {
+    id: "crouton-chicken-bites",
+    name: "Crispy Crouton Chicken Bites",
+    emoji: "🍿",
+    description: "Crouton-crusted chicken nuggets with zero frying.",
+    ingredients: ["Chicken", "Croutons", "Eggs", "Chilli Flakes", "Spices"],
+    appliance: "Griller",
+    prepMinutes: 5,
+    calories: 330,
+    steps: [
+      "Crush croutons into coarse crumbs with chilli flakes and spices.",
+      "Cut cooked chicken into chunks and dip in beaten egg.",
+      "Roll each piece in the crumbs until fully coated.",
+      "Grill 2 minutes per side until the crust crisps.",
+      "Dip in mayo or mint chutney if you have it.",
+    ],
+  },
+  {
+    id: "grilled-veg-cheese-melt",
+    name: "Grilled Veg & Cheese Melt",
+    emoji: "🥬",
+    description: "Charred cabbage and broccoli under a browned cheese lid.",
+    ingredients: ["Cabbage", "Broccoli", "Cheese", "Cream", "Paprika"],
+    appliance: "Griller",
+    prepMinutes: 5,
+    calories: 260,
+    steps: [
+      "Shred cabbage and split broccoli into small florets.",
+      "Toss with a spoon of cream and paprika.",
+      "Spread on foil on the griller and cover with cheese.",
+      "Grill 3–4 minutes until the cheese browns and the veg softens.",
+      "Eat it straight off the foil like a dorm pizza.",
+    ],
+  },
+
+  // ============ MICROWAVE ============
+  {
+    id: "creamy-corn-soup",
+    name: "Creamy Corn Soup",
+    emoji: "🌽",
+    description: "Velvety sweet corn soup in four minutes flat.",
+    ingredients: ["Soup", "Corn", "Cream", "Milk", "Chilli Flakes"],
+    appliance: "Microwave",
+    prepMinutes: 4,
+    calories: 190,
+    steps: [
+      "Empty the soup mix into a large microwave-safe bowl.",
+      "Add hot milk and the corn, stir to a loose paste.",
+      "Microwave 90 seconds, stir, then 60 more seconds.",
+      "Swirl in cream and a pinch of chilli flakes.",
+      "Let it cool a minute — the bowl will be hot.",
+    ],
+  },
+  {
+    id: "tomato-soup-croutons",
+    name: "Tomato Soup with Croutons",
+    emoji: "🍅",
+    description: "Pantry tomato soup with a crunchy crouton lid.",
+    ingredients: ["Soup", "Tomato", "Cream", "Oregano", "Croutons"],
+    appliance: "Microwave",
+    prepMinutes: 5,
+    calories: 210,
+    steps: [
+      "Mash tomato chunks into a bowl with the soup mix and hot milk.",
+      "Microwave 2 minutes, stir, then 1 more minute.",
+      "Stir cream through and dust with oregano.",
+      "Scatter croutons on top so they stay crunchy.",
+      "Eat immediately, before the croutons go soft.",
+    ],
+  },
+  {
+    id: "paneer-bhurji-mug",
+    name: "Paneer Bhurji Mug",
+    emoji: "🍳",
+    description: "Scrambled spiced paneer made in one mug.",
+    ingredients: ["Paneer", "Tomato", "Cream", "Spices"],
+    appliance: "Microwave",
+    prepMinutes: 5,
+    calories: 300,
+    steps: [
+      "Crumble paneer into a large mug with chopped tomato and spices.",
+      "Add a spoon of cream and mix well.",
+      "Microwave 90 seconds, stir, then 60 more seconds.",
+      "Check it's piping hot; microwave 30 seconds more if not.",
+      "Eat straight from the mug or scoop onto bread.",
+    ],
+  },
+  {
+    id: "mug-egg-fried-rice",
+    name: "Mug Egg Fried Rice",
+    emoji: "🍚",
+    description: "Takeaway-style fried rice from last night's leftovers.",
+    ingredients: ["Rice", "Eggs", "Tomato", "Chilli Flakes", "Spices"],
+    appliance: "Microwave",
+    prepMinutes: 5,
+    calories: 320,
+    steps: [
+      "Break leftover cooked rice into a big greased mug or bowl.",
+      "Crack in an egg and add chopped tomato, spices and chilli flakes.",
+      "Microwave 60 seconds, then stir hard to scramble the egg through.",
+      "Microwave 90 more seconds until the egg is cooked.",
+      "Fluff with a fork and eat hot.",
+    ],
+  },
+  {
+    id: "cucumber-curd-rice",
+    name: "Cucumber Curd Rice",
+    emoji: "🥒",
+    description: "Cooling curd rice with mint and a cucumber crunch.",
+    ingredients: ["Rice", "Curd", "Cucumber", "Mint Chutney", "Chilli Flakes"],
+    appliance: "Microwave",
+    prepMinutes: 4,
+    calories: 260,
+    steps: [
+      "Microwave leftover cooked rice 60 seconds until warm.",
+      "Stir in curd until the rice is creamy and loose.",
+      "Fold in diced cucumber and a spoon of mint chutney.",
+      "Top with chilli flakes and rest 2 minutes so it chills slightly.",
+      "Eat cool — it's better the second day anyway.",
+    ],
+  },
+  {
+    id: "mug-dal-tadka",
+    name: "Mug Dal Tadka",
+    emoji: "🫘",
+    description: "Leftover lentils turned into buttery, spiced dal.",
+    ingredients: ["Lentils", "Cream", "Spices"],
+    appliance: "Microwave",
+    prepMinutes: 4,
+    calories: 220,
+    steps: [
+      "Put cooked lentils in a large mug with a splash of hot water.",
+      "Add spices and stir to a pourable dal.",
+      "Microwave 90 seconds, stir, then 60 more seconds.",
+      "Swirl cream through the top and let it sit 1 minute.",
+      "Sip from the mug or pour over rice.",
+    ],
+  },
+  {
+    id: "mug-khichdi",
+    name: "5-Minute Mug Khichdi",
+    emoji: "🍲",
+    description: "The ultimate comfort bowl — rice and lentils in one mug.",
+    ingredients: ["Rice", "Lentils", "Spices", "Corn"],
+    appliance: "Microwave",
+    prepMinutes: 5,
+    calories: 280,
+    steps: [
+      "Combine cooked rice and cooked lentils in a big greased bowl.",
+      "Add corn, spices and hot water until just covered.",
+      "Microwave 2 minutes, stir well, then 90 seconds more.",
+      "Mash half of it with a fork for a creamy texture.",
+      "Rest 1 minute and eat soft and hot.",
+    ],
+  },
+  {
+    id: "maida-mug-bake",
+    name: "Cheesy Maida Mug Bake",
+    emoji: "🧁",
+    description: "Savoury cheese sponge that rises in a mug.",
+    ingredients: ["Maida", "Cheese", "Milk", "Eggs", "Oregano"],
+    appliance: "Microwave",
+    prepMinutes: 4,
+    calories: 300,
+    steps: [
+      "Whisk maida, a pinch of spices, milk and beaten egg in a mug.",
+      "Stir in grated cheese, leaving a little for the top.",
+      "Microwave 90 seconds until it rises and sets.",
+      "Dust with oregano and the last of the cheese.",
+      "Microwave 20 seconds to melt the top, then tip it out.",
+    ],
+  },
+  {
+    id: "soup-cheese-toast",
+    name: "Soup & Cheese Toast",
+    emoji: "🥫",
+    description: "Dip-able cheese toast beside a mug of instant soup.",
+    ingredients: ["Soup", "Bread", "Cheese", "Oregano"],
+    appliance: "Microwave",
+    prepMinutes: 3,
+    calories: 260,
+    steps: [
+      "Make the soup mix with hot milk in a mug and microwave 90 seconds.",
+      "Top bread with cheese and oregano on a plate.",
+      "Microwave the toast 45–60 seconds until the cheese bubbles.",
+      "Rest 15 seconds — the bread steams fast.",
+      "Dip, don't rush, and finish the mug.",
+    ],
+  },
+  {
+    id: "doritos-nachos",
+    name: "Loaded Doritos Nachos",
+    emoji: "🔺",
+    description: "Cheese-drenched nachos with jalapeño and tomato.",
+    ingredients: ["Doritos", "Cheese", "Jalapeño", "Tomato", "Cream"],
+    appliance: "Microwave",
+    prepMinutes: 4,
+    calories: 400,
+    steps: [
+      "Spread Doritos in a single layer on a wide plate.",
+      "Scatter cheese, jalapeño rings and chopped tomato over them.",
+      "Microwave 60–90 seconds until the cheese melts.",
+      "Drizzle cream in a thin stream over the top.",
+      "Eat with your hands before the chips soften.",
+    ],
+  },
+  {
+    id: "cheesy-bell-pepper-boats",
+    name: "Cheesy Bell Pepper Boats",
+    emoji: "🫑",
+    description: "Pepper halves stuffed with paneer, corn and melty cheese.",
+    ingredients: ["Bell Pepper", "Paneer", "Corn", "Cheese", "Oregano"],
+    appliance: "Microwave",
+    prepMinutes: 5,
+    calories: 240,
+    steps: [
+      "Halve the bell pepper lengthwise and scoop out the seeds.",
+      "Mix crumbled paneer, corn and half the cheese with spices.",
+      "Spoon the mix into the pepper boats.",
+      "Top with the rest of the cheese and oregano.",
+      "Microwave 2–3 minutes until the pepper is tender and cheese melts.",
+    ],
+  },
+
+  // ============ STOVE ============
+  {
+    id: "chicken-fried-rice",
+    name: "Chicken Fried Rice",
+    emoji: "🍗",
+    description: "Wok-tossed rice with chicken, peppers and chilli.",
+    ingredients: ["Rice", "Chicken", "Bell Pepper", "Tomato", "Chilli Flakes"],
+    appliance: "Stove",
+    prepMinutes: 5,
+    calories: 380,
+    steps: [
+      "Heat oil in a pan and throw in sliced chicken, 1 minute.",
+      "Add chopped bell pepper and tomato, stir-fry 1 minute.",
+      "Break in leftover cooked rice and toss hard to mix.",
+      "Season with chilli flakes and spices, frying 2 more minutes.",
+      "Serve straight away while the rice is hot and loose.",
+    ],
+  },
+  {
+    id: "atta-corn-chilla",
+    name: "Atta Corn Chilla",
+    emoji: "🥞",
+    description: "Savoury whole-wheat pancake with sweet corn and mint.",
+    ingredients: ["Atta", "Corn", "Curd", "Spices", "Mint Chutney"],
+    appliance: "Stove",
+    prepMinutes: 5,
+    calories: 210,
+    steps: [
+      "Whisk atta with curd, spices and water into a pouring batter.",
+      "Stir in corn kernels.",
+      "Pour a ladle onto a hot greased pan and spread it thin.",
+      "Cook 2 minutes, drizzle oil at the edges, then flip and cook 1 minute.",
+      "Roll it up with mint chutney inside.",
+    ],
+  },
+  {
+    id: "atta-quick-roti",
+    name: "5-Minute Atta Roti",
+    emoji: "🌾",
+    description: "Soft fresh roti cooked dry on a hot pan.",
+    ingredients: ["Atta", "Spices", "Cream"],
+    appliance: "Stove",
+    prepMinutes: 5,
+    calories: 180,
+    steps: [
+      "Mix atta with a pinch of salt and water into a soft dough.",
+      "Pinch a ball and roll or press it very thin.",
+      "Cook on a hot dry pan 45 seconds until bubbles appear.",
+      "Flip, press with a cloth, and cook 45 seconds more.",
+      "Smear with cream or butter and eat straight off the pan.",
+    ],
+  },
+  {
+    id: "masala-tomato-omelette",
+    name: "Masala Tomato Omelette",
+    emoji: "🍳",
+    description: "A juicy Indian-style omelette with chilli and tomato.",
+    ingredients: ["Eggs", "Tomato", "Spices", "Chilli Flakes"],
+    appliance: "Stove",
+    prepMinutes: 4,
+    calories: 220,
+    steps: [
+      "Beat 2 eggs with spices and chilli flakes.",
+      "Fry chopped tomato in a hot greased pan for 30 seconds.",
+      "Pour in the eggs and tilt to cover the pan.",
+      "Cook 1 minute, fold in half, and press lightly.",
+      "Slide onto bread while it's still soft.",
+    ],
+  },
+  {
+    id: "aloo-cabbage-sabzi",
+    name: "Aloo Cabbage Sabzi",
+    emoji: "🥬",
+    description: "Quick spiced potato and cabbage from one small pan.",
+    ingredients: ["Potatoes", "Cabbage", "Spices", "Tomato"],
+    appliance: "Stove",
+    prepMinutes: 5,
+    calories: 200,
+    steps: [
+      "Slice potato very thin so it cooks fast.",
+      "Fry in oil with spices for 2 minutes.",
+      "Add shredded cabbage and chopped tomato, toss hard.",
+      "Cover 2 minutes until the cabbage wilts but stays green.",
+      "Finish with a pinch of salt and eat hot.",
+    ],
+  },
+  {
+    id: "garlic-broccoli-stirfry",
+    name: "Garlic Broccoli Stir-Fry",
+    emoji: "🥦",
+    description: "Snappy broccoli in a creamy garlic-chilli glaze.",
+    ingredients: ["Broccoli", "Cream", "Chilli Flakes", "Paprika"],
+    appliance: "Stove",
+    prepMinutes: 5,
+    calories: 180,
+    steps: [
+      "Split broccoli into small florets and rinse.",
+      "Fry in a hot oiled pan 2 minutes until the edges blister.",
+      "Add a splash of water, cover 1 minute to steam.",
+      "Pour in cream, paprika and chilli flakes; toss to coat.",
+      "Cook 1 more minute until the sauce clings.",
+    ],
+  },
+
+  // ============ ELECTRIC KETTLE ============
+  {
+    id: "kettle-veg-steamer",
+    name: "Kettle Steamed Veg Cup",
+    emoji: "🥗",
+    description: "Crisp steamed vegetables with nothing but boiling water.",
+    ingredients: ["Cabbage", "Broccoli", "Corn", "Spices"],
+    appliance: "Electric Kettle",
+    prepMinutes: 5,
+    calories: 120,
+    steps: [
+      "Shred cabbage and split broccoli into tiny florets.",
+      "Put them in a heatproof bowl with the corn.",
+      "Cover with boiling kettle water and lid on.",
+      "Steep 4 minutes for cabbage, 6 for broccoli.",
+      "Drain, then toss with spices and a squeeze of lemon.",
+    ],
+  },
+  {
+    id: "kettle-chicken-soup",
+    name: "Kettle Chicken Clear Soup",
+    emoji: "🍜",
+    description: "Light chicken and corn broth made in a covered mug.",
+    ingredients: ["Chicken", "Corn", "Bell Pepper", "Spices"],
+    appliance: "Electric Kettle",
+    prepMinutes: 5,
+    calories: 180,
+    steps: [
+      "Slice cooked chicken thin and chop the pepper small.",
+      "Add chicken, corn, pepper and spices to a big heatproof mug.",
+      "Pour boiling kettle water over until full.",
+      "Cover and steep 5 minutes.",
+      "Stir, top up with more hot water, and sip slowly.",
+    ],
+  },
+  {
+    id: "maggi-veggie-soup",
+    name: "Maggi Veggie Soup",
+    emoji: "🍥",
+    description: "Noodle soup loaded with cabbage, corn and pepper.",
+    ingredients: ["Maggi", "Cabbage", "Corn", "Bell Pepper", "Spices"],
+    appliance: "Electric Kettle",
+    prepMinutes: 5,
+    calories: 330,
+    steps: [
+      "Break Maggi into a bowl with the tastemaker and extra spices.",
+      "Add finely shredded cabbage, corn and chopped pepper.",
+      "Cover with boiling kettle water, just past the noodles.",
+      "Lid on for 4 minutes, then stir well.",
+      "Top with more boiling water if you like it soupier.",
     ],
   },
 ];
