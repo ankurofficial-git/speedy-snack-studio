@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
-import { Clock, Flame, ChefHat, Check, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Clock, Flame, ChefHat, Check, X, Globe, Loader2, Sparkles } from "lucide-react";
+import { generateAiRecipes, type AiRecipe } from "@/lib/ai-recipes.functions";
 import heroImg from "@/assets/hero.jpg";
 import {
   APPLIANCES,
@@ -94,6 +95,10 @@ function RecipeCard({ recipe }: { recipe: Recipe }) {
 function Index() {
   const [ingredients, setIngredients] = useState<Ingredient[]>([]);
   const [appliance, setAppliance] = useState<Appliance | null>(null);
+  const [aiRecipes, setAiRecipes] = useState<AiRecipe[]>([]);
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiError, setAiError] = useState<string | null>(null);
+  const reqId = useRef(0);
 
   const matches = useMemo(() => {
     if (!appliance) return [];
@@ -103,6 +108,36 @@ function Index() {
         r.ingredients.every((ing) => ingredients.includes(ing)),
     );
   }, [ingredients, appliance]);
+
+  const fetchAi = async (ings: Ingredient[], app: Appliance) => {
+    const id = ++reqId.current;
+    setAiLoading(true);
+    setAiError(null);
+    try {
+      const res = await generateAiRecipes({ data: { ingredients: ings, appliance: app } });
+      if (id !== reqId.current) return;
+      setAiRecipes(res.recipes);
+      if (res.error) setAiError(res.error);
+    } catch {
+      if (id === reqId.current) setAiError("Couldn't reach the AI chef — try again.");
+    } finally {
+      if (id === reqId.current) setAiLoading(false);
+    }
+  };
+
+  // Auto-fetch world recipes when no saved recipe matches (debounced).
+  useEffect(() => {
+    setAiRecipes([]);
+    setAiError(null);
+    if (!appliance || ingredients.length === 0 || matches.length > 0) {
+      reqId.current++;
+      setAiLoading(false);
+      return;
+    }
+    const t = setTimeout(() => fetchAi(ingredients, appliance), 1200);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ingredients, appliance, matches.length]);
 
   return (
     <div className="min-h-screen bg-background">
@@ -207,7 +242,9 @@ function Index() {
             {appliance
               ? matches.length > 0
                 ? `You can make ${matches.length} thing${matches.length > 1 ? "s" : ""} 🎉`
-                : "No recipes yet — add more ingredients!"
+                : ingredients.length > 0
+                  ? "No saved recipe — finding dishes from around the world…"
+                  : "No recipes yet — add more ingredients!"
               : "Pick an appliance to see what you can cook"}
           </h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -216,6 +253,43 @@ function Index() {
             ))}
           </div>
         </section>
+
+        {appliance && ingredients.length > 0 && (
+          <section className="mt-12">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="flex items-center gap-2 text-2xl font-bold text-foreground">
+                <Globe className="h-6 w-6 text-primary" /> World kitchen ideas
+              </h2>
+              <button
+                onClick={() => fetchAi(ingredients, appliance)}
+                disabled={aiLoading}
+                className="chip-selected inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium disabled:opacity-60"
+              >
+                {aiLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
+                {aiLoading ? "Cooking up ideas…" : aiRecipes.length ? "More ideas" : "Find with AI"}
+              </button>
+            </div>
+            {aiError && <p className="mt-4 text-sm text-destructive">{aiError}</p>}
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {aiRecipes.map((r, i) => (
+                <RecipeCard
+                  key={`${r.name}-${i}`}
+                  recipe={{
+                    id: `ai-${i}-${r.name}`,
+                    name: r.name,
+                    emoji: r.emoji,
+                    description: `${r.cuisine} · ${r.description}`,
+                    ingredients: r.ingredients as Ingredient[],
+                    appliance,
+                    prepMinutes: Math.round(r.prepMinutes),
+                    calories: Math.round(r.calories),
+                    steps: r.steps,
+                  }}
+                />
+              ))}
+            </div>
+          </section>
+        )}
       </main>
     </div>
   );
