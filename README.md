@@ -1,14 +1,18 @@
-# Welcome to your Lovable project
+# Speedy Snack Studio
+
+"Build a web app called 'DormBites' that suggests quick 5-minute recipes based strictly on available ingredients. Include a multi-select tag picker for basic food items (Bread, Eggs, Maggi, Cheese, Potatoes, Milk, Spices) and a selector for appliances (Microwave, Electric Kettle, Stove). Generate step-by-step micro-recipes with prep time, calorie estimate, and clean modern card UI."
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://speedy-snack-studio.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/021146c6-ea95-46e0-93d9-7617f3e4b05f).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +24,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
