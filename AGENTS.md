@@ -13,3 +13,8 @@
 
 - All ingredients, appliances and recipes live in `src/data/recipes.ts`. A new ingredient must be added to the `Ingredient` union, `INGREDIENTS`, and exactly one `INGREDIENT_GROUPS` entry — the picker renders groups, not the flat list.
 - Every ingredient must appear in at least one recipe so selecting it alone can never return an empty result set.
+
+## AI suggestions
+
+- Validate generated recipes with the shared pure validator before returning them; this prevents the model from silently dropping selected ingredients or adding unavailable ones.
+- Invalidate in-flight AI requests immediately when selections change so results always correspond to the current picker state.
