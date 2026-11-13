@@ -1,16 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-
-export interface AiRecipe {
-  name: string;
-  emoji: string;
-  cuisine: string;
-  description: string;
-  ingredients: string[];
-  prepMinutes: number;
-  calories: number;
-  steps: string[];
-}
+import { validateAiRecipes, type AiRecipe } from "./ai-recipe-validation";
+export type { AiRecipe } from "./ai-recipe-validation";
 
 const schema = {
   type: "object",
@@ -48,7 +39,7 @@ export const generateAiRecipes = createServerFn({ method: "POST" })
 
     const prompt = `Available ingredients: ${data.ingredients.join(", ")}.
 Only appliance: ${data.appliance}.
-Suggest 3 real dishes from cuisines around the world that a student can make in about 5 minutes (max 10) using ONLY a subset of these ingredients (water, salt, oil and butter are allowed). Each must use at least 2 of the listed ingredients and only the given appliance. Give 3-6 short steps, an emoji, cuisine/origin, realistic prep minutes and calorie estimate per serving. In "ingredients" list only items from the available list.`;
+Suggest 3 real dishes from cuisines around the world that a student can make in about 5 minutes (max 10) using ONLY these ingredients and water. Across the 3 dishes, EVERY selected ingredient must be used at least once; do not silently ignore any. Each dish can use a subset, but should use as many compatible selected ingredients as practical. ${data.ingredients.includes("Chicken") ? "Chicken MUST be a main ingredient in EVERY dish. For quick dishes explicitly require already cooked chicken in the description and steps; never suggest that raw chicken is safe after brief warming." : ""} Each must use at least ${Math.min(2, data.ingredients.length)} of the listed ingredients and only the given appliance. Give 3-6 short steps, an emoji, cuisine/origin, realistic prep minutes and calorie estimate per serving. In "ingredients" use the EXACT selected ingredient names, and actually use every listed ingredient in the steps. Do not add unselected salt, oil, butter or other pantry items.`;
 
     const res = await fetch("https://ai.gateway.lovable.dev/v1/responses", {
       method: "POST",
@@ -99,8 +90,7 @@ Suggest 3 real dishes from cuisines around the world that a student can make in 
     }
 
     try {
-      const parsed = JSON.parse(text) as { recipes: AiRecipe[] };
-      return { recipes: (parsed.recipes ?? []).slice(0, 5) };
+      return validateAiRecipes(JSON.parse(text), data.ingredients);
     } catch {
       return { recipes: [], error: "AI returned an unreadable answer — try again." };
     }

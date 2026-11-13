@@ -127,11 +127,12 @@ function Index() {
 
   // Auto-fetch world recipes when no saved recipe matches (debounced).
   useEffect(() => {
+    // Invalidate immediately so older results cannot overwrite a new selection.
+    reqId.current++;
     setAiRecipes([]);
     setAiError(null);
+    setAiLoading(false);
     if (!appliance || ingredients.length === 0 || matches.length > 0) {
-      reqId.current++;
-      setAiLoading(false);
       return;
     }
     const t = setTimeout(() => fetchAi(ingredients, appliance), 1200);
