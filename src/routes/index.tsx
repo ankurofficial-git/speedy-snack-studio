@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Clock, Flame, ChefHat, Check, X, Globe, Loader2, Sparkles } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Clock, Flame, ChefHat, Check, X, Globe, Loader2, Sparkles, LogIn, LogOut, UserRound } from "lucide-react";
 import { generateAiRecipes, type AiRecipe } from "@/lib/ai-recipes.functions";
 import heroImg from "@/assets/hero.jpg";
+import { useAuth } from "@/components/auth-provider";
 import {
   APPLIANCES,
   INGREDIENT_GROUPS,
@@ -93,6 +95,7 @@ function RecipeCard({ recipe }: { recipe: Recipe }) {
 }
 
 function Index() {
+  const { user, displayName, signOut } = useAuth();
   const [ingredients, setIngredients] = useState<Ingredient[]>([]);
   const [appliance, setAppliance] = useState<Appliance | null>(null);
   const [aiRecipes, setAiRecipes] = useState<AiRecipe[]>([]);
@@ -142,6 +145,30 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-background">
+      <nav className="mx-auto flex max-w-5xl items-center justify-end gap-3 px-6 pt-5" aria-label="Account">
+        {user ? (
+          <>
+            <span className="inline-flex max-w-56 items-center gap-2 truncate text-sm text-muted-foreground">
+              <UserRound className="h-4 w-4 shrink-0" />
+              <span className="truncate">{displayName || user.email || "Signed in"}</span>
+            </span>
+            <button
+              type="button"
+              onClick={() => void signOut().catch(() => undefined)}
+              className="inline-flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+            >
+              <LogOut className="h-4 w-4" /> Sign out
+            </button>
+          </>
+        ) : (
+          <Link
+            to="/auth"
+            className="inline-flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+          >
+            <LogIn className="h-4 w-4" /> Sign in
+          </Link>
+        )}
+      </nav>
       {/* Hero */}
       <header className="relative overflow-hidden">
         <img
