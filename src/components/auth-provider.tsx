@@ -16,6 +16,7 @@ import { supabase } from "@/integrations/supabase/client";
 type AuthContextValue = {
   user: User | null;
   displayName: string | null;
+  isReady: boolean;
   signOut: () => Promise<void>;
 };
 
@@ -24,6 +25,7 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [displayName, setDisplayName] = useState<string | null>(null);
+  const [isReady, setIsReady] = useState(false);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const router = useRouter();
@@ -32,6 +34,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(nextUser);
     if (!nextUser) {
       setDisplayName(null);
+      if (active()) setIsReady(true);
       return;
     }
 
@@ -43,6 +46,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     if (active()) {
       setDisplayName(data?.display_name || null);
+      setIsReady(true);
     }
   }, []);
 
@@ -92,7 +96,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await navigate({ to: "/auth", replace: true });
   }, [navigate, queryClient]);
 
-  const value = useMemo(() => ({ user, displayName, signOut }), [user, displayName, signOut]);
+  const value = useMemo(
+    () => ({ user, displayName, isReady, signOut }),
+    [user, displayName, isReady, signOut],
+  );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

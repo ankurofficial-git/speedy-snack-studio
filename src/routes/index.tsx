@@ -1,10 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
 import { Clock, Flame, ChefHat, Check, X, Globe, Loader2, Sparkles, LogIn, LogOut, UserRound } from "lucide-react";
 import { generateAiRecipes, type AiRecipe } from "@/lib/ai-recipes.functions";
 import heroImg from "@/assets/hero.jpg";
 import { useAuth } from "@/components/auth-provider";
+import { Button } from "@/components/ui/button";
 import {
   APPLIANCES,
   INGREDIENT_GROUPS,
@@ -152,18 +152,18 @@ function Index() {
               <UserRound className="h-4 w-4 shrink-0" />
               <span className="truncate">{displayName || user.email || "Signed in"}</span>
             </span>
-            <button
+            <Button
               type="button"
               onClick={() => void signOut().catch(() => undefined)}
-              className="inline-flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+              variant="outline"
             >
               <LogOut className="h-4 w-4" /> Sign out
-            </button>
+            </Button>
           </>
         ) : (
           <Link
             to="/auth"
-            className="inline-flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+            className="inline-flex h-9 items-center gap-2 rounded-md border border-border px-4 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
           >
             <LogIn className="h-4 w-4" /> Sign in
           </Link>
