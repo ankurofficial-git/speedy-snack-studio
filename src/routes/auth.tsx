@@ -86,7 +86,7 @@ function AuthPage() {
           password: data.password,
           options: {
             emailRedirectTo: window.location.origin,
-            data: { display_name: data.displayName },
+            data: { display_name: "displayName" in data ? data.displayName : "" },
           },
         });
         if (error) throw error;
